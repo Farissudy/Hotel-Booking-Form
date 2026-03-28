@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Booking Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 500px;
+            background: white;
+            padding: 20px;
+            margin: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #aaa;
+        }
+        h1 {
+            text-align: center;
+        }
+        fieldset {
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+        label {
+            display: inline-block;
+            width: 130px;
+            margin-bottom: 8px;
+        }
+        input, select, textarea {
+            width: 200px;
+            padding: 5px;
+        }
+        textarea {
+            width: 100%;
+            height: 70px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Hotel Booking Form</h1>
+    <form id="bookingForm">
+        <fieldset>
+            <legend><b>Guest Information</b></legend>
+            <label>Name:</label>
+            <input type="text" id="name"><br>
+            <label>Email:</label>
+            <input type="email" id="email"><br>
+            <label>Phone Number:</label>
+            <input type="tel" id="phone"><br>
+        </fieldset>
+        <fieldset>
+            <legend><b>Reservation Details</b></legend>
+            <label>Arrival Date:</label>
+            <input type="date" id="arrival"><br>
+            <label>Departure Date:</label>
+            <input type="date" id="departure"><br>
+            <label>Room Type:</label>
+            <select id="room">
+                <option value="">Select Room</option>
+                <option>Single</option>
+                <option>Double</option>
+                <option>Suite</option>
+            </select><br><br>
+            <label>Additional Services:</label><br>
+            <input type="checkbox" id="breakfast"> Breakfast<br>
+            <input type="checkbox" id="wifi"> Free Wi-Fi<br><br>
+            <label>Payment Method:</label><br>
+            <input type="radio" name="payment" value="Cash"> Cash on Arrival<br>
+            <input type="radio" name="payment" value="Card"> Credit Card<br><br>
+            <label>Upload personal ID:</label>
+            <input type="file" id="idFile"><br><br>
+            <label>Special Requests:</label>
+            <textarea placeholder="Enter any special requests here"></textarea>
+        </fieldset>
+        <p class="error" id="errorMsg"></p>
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+<script>
+    const form = document.getElementById("bookingForm");
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let phone = document.getElementById("phone").value;
+        let room = document.getElementById("room").value;
+        let errorMsg = document.getElementById("errorMsg");
+        if (name === "" || email === "" || phone === "" || room === "") {
+            errorMsg.textContent = "⚠️ Please fill in all required fields!";
+        } else {
+            errorMsg.textContent = "";
+            alert("✅ Booking Successful!\nThank you, " + name);
+            form.reset();
+        }
+    });
+</script>
+</body>
+</html>
